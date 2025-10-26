@@ -1,0 +1,184 @@
+/* --- Global Resets & Base Styles --- */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400&display=swap');
+
+:root {
+    --primary-bg-dark: #1a1a2e; /* Deep dark blue/purple */
+    --secondary-bg-dark: #16213e; /* Slightly lighter dark */
+    --text-light: #e0e0e0;      /* Light grey for main text */
+    --heading-color: #e94560;   /* Vibrant pink/red accent for headings */
+    --accent-color-1: #0f3460;  /* Darker blue accent for details */
+    --accent-color-2: #53bf9d;  /* Teal/green accent for links/highlights */
+    --border-color-dark: #0f3460; /* Dark border */
+    --max-width-content: 850px; /* Slightly wider content area */
+}
+
+body {
+    font-family: 'Open Sans', sans-serif; /* Readable body font */
+    line-height: 1.7; /* Increased line height for better readability on dark backgrounds */
+    color: var(--text-light);
+    background-color: var(--primary-bg-dark);
+    margin: 0;
+    padding: 30px 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Align content to the top */
+    min-height: 100vh; /* Ensure full viewport height */
+    box-sizing: border-box; /* Include padding in element's total width and height */
+}
+
+/* --- Layout Container --- */
+.blog-post {
+    width: 100%;
+    max-width: var(--max-width-content);
+    background-color: var(--secondary-bg-dark);
+    padding: 60px; /* More generous padding */
+    border-radius: 12px; /* More pronounced rounded corners */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); /* Deeper, more noticeable shadow */
+    position: relative; /* For potential future absolute positioning of elements */
+    border: 1px solid var(--accent-color-1); /* Subtle accent border */
+}
+
+/* --- Header & Metadata --- */
+.post-header {
+    margin-bottom: 40px;
+    padding-bottom: 25px;
+    border-bottom: 2px solid var(--accent-color-1); /* Thicker, accented separator */
+    text-align: center; /* Center header elements */
+}
+
+.post-title {
+    font-family: 'Montserrat', sans-serif; /* Modern, bold title font */
+    font-size: 3.2em;
+    color: var(--heading-color); /* Vibrant heading color */
+    line-height: 1.2;
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-weight: 700;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.6); /* Text shadow for depth */
+}
+
+.post-meta {
+    font-size: 0.95em;
+    color: #a0a0a0; /* Slightly desaturated for contrast */
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+}
+
+.post-meta .author {
+    font-weight: 700;
+    color: var(--text-light);
+}
+
+/* --- Content Styling --- */
+.post-content {
+    margin-bottom: 40px;
+}
+
+.post-content h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.2em;
+    color: var(--accent-color-2); /* Teal accent for subheadings */
+    margin-top: 50px;
+    margin-bottom: 20px;
+    padding-left: 15px;
+    border-left: 5px solid var(--heading-color); /* Stronger accent line */
+    font-weight: 600;
+}
+
+.post-content p {
+    margin-bottom: 25px;
+    text-align: left; /* Keep paragraphs left-aligned for flow */
+}
+
+.post-content .lead-paragraph {
+    font-size: 1.25em;
+    font-style: italic;
+    font-weight: 400;
+    color: #c0c0c0; /* Slightly lighter for emphasis */
+    padding: 15px 20px;
+    background-color: var(--accent-color-1); /* Subtle background highlight */
+    border-left: 5px solid var(--heading-color);
+    margin-left: -20px; /* Slightly outdent */
+    margin-right: -20px;
+    border-radius: 5px;
+}
+
+.post-content ul {
+    list-style-type: square; /* Modern square bullets */
+    padding-left: 30px;
+    margin-bottom: 30px;
+    color: var(--accent-color-2); /* Bullet color */
+}
+
+.post-content li {
+    margin-bottom: 10px;
+    color: var(--text-light); /* List item text color */
+}
+
+/* --- Footer --- */
+.post-footer {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 25px;
+    border-top: 1px dashed var(--accent-color-1); /* Dashed separator for footer */
+}
+
+.read-more-link {
+    display: inline-block;
+    background-color: var(--heading-color); /* Button-like link */
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.read-more-link:hover {
+    background-color: #ff6f89; /* Lighter pink on hover */
+    transform: translateY(-2px); /* Slight lift effect */
+}
+
+
+/* --- Responsiveness --- */
+@media (max-width: 900px) {
+    .blog-post {
+        padding: 40px;
+        border-radius: 0; /* Full width on smaller screens */
+        box-shadow: none;
+    }
+
+    .post-title {
+        font-size: 2.5em;
+    }
+
+    .post-content h2 {
+        font-size: 1.8em;
+    }
+
+    .post-content .lead-paragraph {
+        margin-left: 0; /* Reset outdent */
+        margin-right: 0;
+        padding: 15px;
+    }
+}
+
+@media (max-width: 600px) {
+    .blog-post {
+        padding: 25px;
+    }
+    .post-title {
+        font-size: 2em;
+    }
+    .post-content h2 {
+        font-size: 1.5em;
+    }
+    .post-meta {
+        font-size: 0.8em;
+    }
+    .read-more-link {
+        padding: 10px 20px;
+    }
+}
